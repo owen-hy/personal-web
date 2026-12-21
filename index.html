@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owen Yoo</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background-color: #FBF8F2;
+      color: #3A322C;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 70px auto;
+      padding: 40px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      margin-bottom: 30px;
+    }
+
+    .intro-text {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 0 0 8px;
+      color: #3A322C;
+    }
+
+    .subtitle {
+      color: #7A6A5C;
+      font-size: 17px;
+    }
+
+    .links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .links a {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid #8C5A3C;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #8C5A3C;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .links a:hover {
+      background-color: #8C5A3C;
+      color: white;
+    }
+
+    .headshot {
+    width: 300px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    display: block;
+    flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 25px;
+      color: #3A322C;
+      border-bottom: 1px solid #E6DDD0;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .bio-divider {
+      border: 0;
+      border-top: 1px solid #E6DDD0;
+      margin: 0 0 25px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    .education-item {
+      margin-bottom: 12px;
+    }
+
+    .education-item h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .education-item p {
+      margin: 3px 0;
+      color: #7A6A5C;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        margin: 25px auto;
+        padding: 25px;
+      }
+
+      .intro {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="intro">
+      <div class="intro-text">
+        <h1>Owen Yoo</h1>
+
+        <div class="subtitle">
+          <strong>Ph.D. Student in Biostatistics</strong><br>
+          University of Pennsylvania Perelman School of Medicine
+        </div>
+
+        <div class="links">
+          <a href="research.html">Research</a>
+          <a href="https://www.linkedin.com/in/owenyoo/" target="_blank">LinkedIn</a>
+          <a href="mailto:owenhyun.yoo@pennmedicine.upenn.edu">Email</a>
+          <a href="https://drive.google.com/file/d/1BtbaNBVYdvVliYZGlr_urPdefZMrrRXC/view?usp=sharing">CV</a>
+        </div>
+      </div>
+
+     <img src="images/owen-headshot.jpg" alt="Owen Yoo" class="headshot">
+    </div>
+
+    <hr class="bio-divider">
+
+    <section>
+      <p>
+        Hello! I am a Biostatistics PhD student at the University of Pennsylvania Perelman School of Medicine, motivated by 
+        real-world data challenges in public health. My research interests broadly revolves around causal inference 
+        under complex observational and randomized settings. 
+      </p>
+      <p>
+        I grew up in Metro-Detroit and graduated from the University of Michigan - Ann Arbor with my 
+        B.S in Statistics and Data Science, with a minor in Music.
+      </p>
+      <p>
+        Outside of academia, I enjoy watching football, with a particular soft spot for college football (Go Blue!). 
+        I enjoy going to live sporting events, with a life long goal of visiting every B1G Ten football stadium (3/18) 
+        and collecting ice cream baseball cap cups from all 30 MLB stadiums (4/30). I also enjoy playing my guitar, and collecting vinyls.
+        If you read this far on my personal life, why not check out some thoughts I have on my vinyl collection and college sports?
+      </p>
+    </section>
+
+    <section>
+      <h2>Keywords</h2>
+      <p>
+        Methodological: Causal Inference, Design and Analysis of Clinical Trials, Methods for Correlated (Clustered, Longitudinal) Data
+       <br>
+        Applied: Health Policy, Sports Analytics
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <div class="education-item">
+        <h3>University of Pennsylvania Perelman School of Medicine</h3>
+        <p>Ph.D. in Biostatistics | <em>In Progress</em></p>
+      </div>
+
+      <div class="education-item">
+        <h3>University of Michigan - Ann Arbor</h3>
+        <p>B.S. in Statistics and Data Science | May 2026</p>
+      </div>
+
+    </section>
+
+  </div>
+
+</body>
+</html>
