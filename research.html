@@ -1,169 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background-color: #FBF8F2;
-      color: #3A322C;
-      font-family: Georgia, 'Times New Roman', serif;
-      line-height: 1.7;
-    }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    .container {
-      max-width: 1000px;
-      margin: 70px auto;
-      padding: 40px;
-    }
+        body {
+            margin: 0;
+            background-color: #FBF8F2;
+            color: #3A322C;
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.7;
+        }
 
-    .intro {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 50px;
-      margin-bottom: 30px;
-    }
+        .container {
+            max-width: 1000px;
+            margin: 70px auto;
+            padding: 40px;
+        }
 
-    .intro-text {
-      flex: 1;
-    }
+        .intro {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            margin-bottom: 30px;
+        }
 
-    h1 {
-      font-size: 42px;
-      margin: 0 0 8px;
-      color: #3A322C;
-    }
+        .intro-text {
+            flex: 1;
+        }
 
-    .subtitle {
-      color: #7A6A5C;
-      font-size: 17px;
-    }
+        h1 {
+            font-size: 42px;
+            margin: 0 0 8px;
+            color: #3A322C;
+        }
 
-    .links {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
+        .subtitle {
+            color: #7A6A5C;
+            font-size: 17px;
+        }
 
-    .links a {
-      display: inline-block;
-      padding: 8px 16px;
-      border: 1px solid #8C5A3C;
-      border-radius: 6px;
-      text-decoration: none;
-      color: #8C5A3C;
-      font-size: 14px;
-      transition: all 0.2s ease;
-    }
+        .links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
 
-    .links a:hover {
-      background-color: #8C5A3C;
-      color: white;
-    }
+        .links a {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid #8C5A3C;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #8C5A3C;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
 
-    .headshot {
-    width: 300px;
-    height: auto;
-    object-fit: contain;
-    border-radius: 0;
-    display: block;
-    flex-shrink: 0;
-    }
+        .links a:hover {
+            background-color: #8C5A3C;
+            color: white;
+        }
 
-    h2 {
-      font-size: 25px;
-      color: #3A322C;
-      border-bottom: 1px solid #E6DDD0;
-      padding-bottom: 8px;
-      margin-bottom: 20px;
-    }
+        .headshot {
+            width: 300px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0;
+            display: block;
+            flex-shrink: 0;
+        }
 
-    .bio-divider {
-      border: 0;
-      border-top: 1px solid #E6DDD0;
-      margin: 0 0 25px;
-    }
+        h2 {
+            font-size: 25px;
+            color: #3A322C;
+            border-bottom: 1px solid #E6DDD0;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
 
-    section {
-      margin-bottom: 40px;
-    }
+        .bio-divider {
+            border: 0;
+            border-top: 1px solid #E6DDD0;
+            margin: 0 0 25px;
+        }
 
-    .education-item {
-      margin-bottom: 12px;
-    }
+        section {
+            margin-bottom: 40px;
+        }
 
-    .education-item h3 {
-      margin: 0;
-      font-size: 18px;
-    }
+        .education-item {
+            margin-bottom: 12px;
+        }
 
-    .education-item p {
-      margin: 3px 0;
-      color: #7A6A5C;
-    }
+        .education-item h3 {
+            margin: 0;
+            font-size: 18px;
+        }
 
-    @media (max-width: 650px) {
-      .container {
-        margin: 25px auto;
-        padding: 25px;
-      }
+        .education-item p {
+            margin: 3px 0;
+            color: #7A6A5C;
+        }
 
-      .intro {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-      }
-    }
-  </style>
+        @media (max-width: 650px) {
+            .container {
+                margin: 25px auto;
+                padding: 25px;
+            }
+
+            .intro {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <div class="container">
+    <div class="container">
 
-    <div class="intro">
-      <div class="intro-text">
-        <h1>Owen Yoo</h1>
+        <div class="intro">
+            <div class="intro-text">
+                <h1>Owen Yoo</h1>
 
-        <div class="subtitle">
-          <strong>Ph.D. Student in Biostatistics</strong><br>
-          University of Pennsylvania Perelman School of Medicine
+                <div class="subtitle">
+                    <strong>Ph.D. Student in Biostatistics</strong><br>
+                    University of Pennsylvania Perelman School of Medicine
+                </div>
+
+                <div class="links">
+                    <a href="index.html">Home</a>
+                </div>
+            </div>
+
+            <img src="images/upenn_ben.png" alt="Upenn" style="width: 250px; max-width: 100%; height: auto;">
         </div>
 
-        <div class="links">
-          <a href="index.html">Home</a>
-        </div>
-      </div>
+        <hr class="bio-divider">
 
-     <img src="images/upenn_ben.png" alt="Upenn" style="width: 250px; max-width: 100%; height: auto;">
-    </div>
+        <section>
+            <h2>Causal Inference</h2>
+            <p>
+                RCTs are often considered the gold standard for establishing a causal relationship between a
+                treatment/exposure and an outcome.
+                Oftentimes, randomization is infeasible, leading researchers to seek out these relationships using
+                observational data.
+                Similarly, many RCTs require more carefully thought out analyses (i.e. Cluster randomized trials,
+                Measurement error prone outcome, etc.). My goal as a researcher is to build methodology to better target
+                a treatment effect
+                under complex data settings.
+            </p>
 
-    <hr class="bio-divider">
+            <h3>Recent Work</h3>
+            <ul>
+                <li>
+                    <strong>Individual Data Aggregation in Difference-in-Differences</strong>
+                    [<a href="files/Data_Agg_DiD.pdf">Slides</a>]<br>
+                    Health policy can be thought of as a cluster level intervention, can we use aggregated
+                    data with difference-in-differences and still achieve similar results?<br>
+                    <em>Penn GGEB Rotation Chalk Talk, November 2026. Advised by Dr. Nick Seewald.</em>
+                </li>
+                <li>
+                    <strong>Average Treatment Effect for Misclassified Outcomes in Observational Studies</strong>
+                    [<a href="files/LANS_Presentation.pdf">Slides</a>]<br>
+                    Extending on previous work on misclassified outcomes in cluster randomized trials, we
+                    conduct simulation studies for misclassified outcomes in observational studies when we have 
+                    non-random validation data using propensity score weighting.<br>
+                    <em>Leadership Alliance National Symposium, July 2025. Advised by Dr. Dane Isenberg, Dr. Kristin Linn.</em>
+                </li>
+            </ul>
+        </section>
 
-    <section>
-      <h2>Causal Inference</h2>
-      <p>
-        
-      </p>
-    </section>
+        <section>
+            <h2>Applied Projects</h2>
+            <p>
+                No methodology is complete without the application to which it is used for. I've previously conducted
+                research on
+                wearable devices data for cardiovascular health, oncology, and health policy. I am interested in working
+                with clinicians
+                and collaborators on these subjects, and always open to learning more about a field!
+            </p>
+            <h3>Recent Work</h3>
+            <ul>
+                <li>
+                    <strong>ihr: R package for Analyzing and Interpreting Heart Rate Data from Wearable Technologies</strong>
+                    [<a href="https://www.medrxiv.org/content/10.64898/2026.09.29.26364190v1">Preprint</a>]
+                    [<a href="https://github.com/IrinaStatsLab/ihr">Github</a>]
+                    <br>
+                    Analyses using heart rate (HR) data collected from wearable devices typically rely on 
+                    simple summary statistics (Mean HR, RHR, etc.). We explore new methods (inspired by CGM) to quantify 
+                    heart rate activities, with a particular focus on excursions using the metric "Mean Amplitude of 
+                    Heart Rate Excursions" (MAHE).<br>
+                    <em>Primarily advised by Dr. Irina Gaynanova.</em>
+                </li>
+            </ul>
+        </section>
 
-     <section>
-      <h2>Applied Projects</h2>
-      <p>
-        
-      </p>
-    </section>
-
-     <section>
-      <h2>Sports Analytics</h2>
-      <p>
-        
-      </p>
-    </section>
+        <section>
+            <h2>Sports Analytics</h2>
+            <p>
+                American football has recently experienced a revolution in analytics, in large parts due to improved
+                metrics (i.e. EPA, CPOE),
+                quality play-by-play data, and tracking technology. For a sport as complex as football, there needs to
+                be careful consideration as
+                to the interpretation and modeling for player and team evaluation. I hope to take a part in this sharp
+                rise of
+                football analytics, contributing to innovative analyses to help both CFB and NFL teams.
+            </p>
+            <h3>Recent Work</h3>
+            <ul>
+                <li>
+                    <strong>Individual Data Aggregation in Difference-in-Differences</strong>
+                    [<a href="files/poster-bayes-football.pdf">Poster</a>]<br>
+                    4th downs decisions has become an indicator of a head coaches aggressiveness and risk-taking behavior.
+                    Using Bayesian analysis, we look at every NFL team's distribution of 4th down to "Go For it",
+                    and look at how coaching experience might have a relationship with 4th down aggressiveness.  <br>
+                    <em>2025 Michigan Sports Analytics Symposium, April 2025. Joint work with Owen Swisher</em>
+                </li>
+            </ul>
+        </section>
