@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond Academia | Owen Yoo</title>
+
+  <style>
+    :root {
+      --bg: #FBF8F2;
+      --text: #3A322C;
+      --muted: #7A6A5C;
+      --accent: #8C5A3C;
+      --line: #E6DDD0;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.7;
+    }
+    .container { max-width: 1000px; margin: 70px auto; padding: 40px; }
+    h1 { font-size: 42px; margin: 0 0 8px; }
+    .subtitle { color: var(--muted); font-size: 17px; margin-bottom: 30px; }
+    h2 {
+      font-size: 25px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin: 50px 0 10px;
+    }
+    .blurb { color: var(--muted); margin-bottom: 22px; }
+    a.back { color: var(--accent); text-decoration: none; font-size: 14px; }
+    a.back:hover { text-decoration: underline; }
+
+    /* ---------- Stadium tracker ---------- */
+    .progress-wrap { margin-bottom: 22px; }
+    .progress-label { font-size: 15px; margin-bottom: 6px; }
+    .progress-label strong { color: var(--accent); font-size: 20px; }
+    .bar { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+    .bar > div { height: 100%; width: 0; background: var(--accent); transition: width 0.4s ease; }
+
+    .stadium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .stadium {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .stadium.visited { border-color: var(--accent); background: #FFF9F0; }
+    .stadium { position: relative; }
+    .stadium:not(.visited) { opacity: 0.55; }
+    .stadium h3 { margin: 0; font-size: 17px; line-height: 1.3; padding-right: 70px; }
+    .stadium .meta { font-size: 13px; color: var(--muted); }
+    .stadium .badge {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px;
+    }
+    .stadium.visited .badge { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .stadium .visit-info { margin-top: 8px; font-size: 13px; color: var(--accent); }
+    .stadium .visit-comment {
+      margin-top: 10px; padding-left: 10px; border-left: 3px solid var(--line);
+      font-size: 14px; font-style: italic; color: var(--text); line-height: 1.55;
+    }
+
+    /* Favorite team: Michigan maize & blue */
+    .stadium.favorite {
+      border: 2px solid #00274C;
+      box-shadow: 0 0 0 3px #FFCB05, 0 6px 18px rgba(0, 39, 76, 0.18);
+      background: linear-gradient(180deg, #FFFBE8 0%, #FFFFFF 70%);
+      opacity: 1;
+    }
+    .stadium.favorite h3 { color: #00274C; }
+    .stadium.favorite .badge { background: #00274C; border-color: #00274C; color: #FFCB05; }
+    .stadium.favorite .visit-info { color: #00274C; font-weight: bold; }
+    .stadium.favorite .visit-comment { border-left-color: #FFCB05; }
+    .stadium .fav-tag {
+      display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #00274C; background: #FFCB05;
+      border-radius: 3px; padding: 1px 8px;
+    }
+
+    /* ---------- Records ---------- */
+
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 26px; }
+    .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .chart-card h3 { margin: 0 0 4px; font-size: 17px; }
+    .chart-card .note { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .hbar { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 5px 0; }
+    .hbar .name { width: 86px; flex-shrink: 0; color: var(--muted); }
+    .hbar .fill { height: 14px; background: var(--accent); border-radius: 3px; min-width: 2px; }
+    .hbar .val { color: var(--text); }
+    svg text { font-family: Georgia, serif; font-size: 11px; fill: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: normal; font-size: 13px; cursor: pointer; user-select: none; }
+    th:hover { color: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+    .sample-flag { font-size: 13px; color: var(--accent); margin-bottom: 14px; }
+
+    @media (max-width: 650px) {
+      .container { margin: 25px auto; padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">&larr; Back home</a>
+    <h1>Beyond Academia</h1>
+    <div class="subtitle">What are my interests outside of statistics?</div>
+
+    <!-- ================= STADIUM TRACKER ================= -->
+    <h2>The Big Ten Stadium Quest</h2>
+    <p class="blurb">
+      My goal is to visit every big ten stadium, but its always great to be a Michigan Wolverine!
+    </p>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><strong id="visitedCount">0</strong> of <span id="totalCount">18</span> stadiums visited</div>
+      <div class="bar"><div id="progressBar"></div></div>
+    </div>
+
+    <div class="stadium-grid" id="stadiumGrid"></div>
+
+    <!-- ================= RECORD COLLECTION ================= -->
+    <h2>The Record Collection, by the Numbers</h2>
+    <p class="blurb">
+      I just love music <3
+    </p>
+  
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Records by decade</h3>
+        <div class="note">When the music in the collection came from.</div>
+        <div id="decadeChart"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Records by genre</h3>
+        <div class="note">What I actually buy, versus what I think I buy.</div>
+        <div id="genreChart"></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="recordTable">
+        <thead>
+          <tr>
+            <th data-key="artist">Artist</th>
+            <th data-key="album">Album</th>
+            <th data-key="year">Year</th>
+            <th data-key="genre">Genre</th>
+            <th data-key="song">Favorite song</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+/* =====================================================
+   1. STADIUMS  (edit freely)
+   ===================================================== */
+const stadiums = [
+  { school: "Illinois",       name: "Memorial Stadium",                 city: "Champaign, IL" },
+  { school: "Indiana",        name: "Memorial Stadium",                 city: "Bloomington, IN" },
+  { school: "Iowa",           name: "Kinnick Stadium",                  city: "Iowa City, IA" },
+  { school: "Maryland",       name: "SECU Stadium",                     city: "College Park, MD" },
+  { school: "Michigan",       name: "Michigan Stadium",                 city: "Ann Arbor, MI" },
+  { school: "Michigan State", name: "Spartan Stadium",                  city: "East Lansing, MI" },
+  { school: "Minnesota",      name: "Huntington Bank Stadium",          city: "Minneapolis, MN" },
+  { school: "Nebraska",       name: "Memorial Stadium",                 city: "Lincoln, NE" },
+  { school: "Northwestern",   name: "Ryan Field",                       city: "Evanston, IL" },
+  { school: "Ohio State",     name: "Ohio Stadium",                     city: "Columbus, OH" },
+  { school: "Oregon",         name: "Autzen Stadium",                   city: "Eugene, OR" },
+  { school: "Penn State",     name: "Beaver Stadium",                   city: "University Park, PA" },
+  { school: "Purdue",         name: "Ross-Ade Stadium",                 city: "West Lafayette, IN" },
+  { school: "Rutgers",        name: "SHI Stadium",                      city: "Piscataway, NJ" },
+  { school: "UCLA",           name: "Rose Bowl",                        city: "Pasadena, CA" },
+  { school: "USC",            name: "LA Memorial Coliseum",             city: "Los Angeles, CA" },
+  { school: "Washington",     name: "Husky Stadium",                    city: "Seattle, WA" },
+  { school: "Wisconsin",      name: "Camp Randall Stadium",             city: "Madison, WI" }
+];
+
+/* ---- Stadiums I've been to: edit this list as the quest progresses ----
+   Key = school name exactly as written above.
+   date, game and comment are all optional. Example:
+   "Michigan State": { date: "Oct. 2025", game: "vs. Purdue", comment: "Loud student section." }  */
+const visits = {
+  "Michigan": {
+    date: "My Team, Always and Forever",
+    game: "",
+    comment: "Watched one of the greatest modern team play and win a championship here, go blue."
+  },
+  "Illinois": {
+    date: "10/19/2024",
+    game: "Michigan 7 - Illinois 21",
+    comment: "Jack Tuttle starting game. Decent stadium."
+  },
+  "Rutgers": {
+    date: "10/31/2026",
+    game: "Michigan 28 - Rutgers 21",
+    comment: "Tommy Carr legacy scrambling game, got to explore the birthplace of college football."
+  }
+};
+
+/* Your favorite team gets the special maize-and-blue card */
+const favorite = "Michigan";
+
+function renderStadiums() {
+  const grid = document.getElementById("stadiumGrid");
+  grid.innerHTML = stadiums.map(s => {
+    const v = visits[s.school];
+    const classes = ["stadium", v ? "visited" : "", s.school === favorite ? "favorite" : ""].join(" ").trim();
+    const info = v ? [v.date, v.game].filter(Boolean).join(" \u00B7 ") : "";
+    return `
+      <div class="${classes}">
+        <span class="badge">${v ? "Visited" : "To go"}</span>
+        <h3>${s.school}</h3>
+        <div class="meta">${s.name} &middot; ${s.city}</div>
+        ${s.school === favorite ? `<span class="fav-tag">&#9733; Favorite team</span>` : ""}
+        ${info ? `<div class="visit-info">${info}</div>` : ""}
+        ${v && v.comment ? `<div class="visit-comment">${v.comment}</div>` : ""}
+      </div>`;
+  }).join("");
+
+  const n = Object.keys(visits).filter(k => stadiums.some(s => s.school === k)).length;
+  document.getElementById("visitedCount").textContent = n;
+  document.getElementById("totalCount").textContent = stadiums.length;
+  document.getElementById("progressBar").style.width = (100 * n / stadiums.length) + "%";
+}
+renderStadiums();
+
+/* =====================================================
+   2. RECORDS  (replace with your own collection)
+   song: your favorite track on the album
+   ===================================================== */
+const records = [
+  { artist: "Rex Orange County", album: "Who Cares?",  year: 2022, genre: "Bedroom Pop", song: "Amazing" },
+  { artist: "boygenius", album: "The Record",  year: 2023, genre: "Indie Rock", song: "Cool About It" },
+  { artist: "The Beach Boys", album: "Pet Sounds",  year: 1966, genre: "Rock", song: "God Only Knows" },
+  { artist: "The Beatles", album: "Abbey Road",  year: 1969, genre: "Rock", song: "Something" },
+  { artist: "Olivia Rodrigo", album: "You Seem Pretty Sad For A Girl So In Love",  year: 2026, genre: "Pop", song: "Maggots for Brains" },
+  { artist: "The 1975", album: "Notes on a Conditional Forum",  year: 2020, genre: "Experimental Rock", song: "Guys" },
+];
+
+/* ---- horizontal bar charts ---- */
+function barChart(containerId, counts) {
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const max = Math.max(...entries.map(e => e[1]));
+  document.getElementById(containerId).innerHTML = entries.map(([k, v]) =>
+    `<div class="hbar"><span class="name">${k}</span>
+       <span class="fill" style="width:${(v / max) * 60}%"></span>
+       <span class="val">${v}</span></div>`).join("");
+}
+
+function renderBars() {
+  const decades = {}, genres = {};
+  records.forEach(r => {
+    const d = Math.floor(r.year / 10) * 10 + "s";
+    decades[d] = (decades[d] || 0) + 1;
+    genres[r.genre] = (genres[r.genre] || 0) + 1;
+  });
+  // decades read best in chronological order
+  const ordered = {};
+  Object.keys(decades).sort().forEach(k => ordered[k] = decades[k]);
+  const el = document.getElementById("decadeChart");
+  const max = Math.max(...Object.values(ordered));
+  el.innerHTML = Object.entries(ordered).map(([k, v]) =>
+    `<div class="hbar"><span class="name">${k}</span>
+       <span class="fill" style="width:${(v / max) * 60}%"></span>
+       <span class="val">${v}</span></div>`).join("");
+  barChart("genreChart", genres);
+}
+
+/* ---- sortable table ---- */
+let sortKey = "artist", sortAsc = true;
+function renderTable() {
+  const rows = [...records].sort((a, b) => {
+    const A = a[sortKey], B = b[sortKey];
+    const cmp = typeof A === "number" ? A - B : String(A).localeCompare(String(B));
+    return sortAsc ? cmp : -cmp;
+  });
+  document.querySelector("#recordTable tbody").innerHTML = rows.map(r =>
+    `<tr><td>${r.artist}</td><td>${r.album}</td><td>${r.year}</td><td>${r.genre}</td><td>${r.song}</td></tr>`
+  ).join("");
+}
+document.querySelectorAll("#recordTable th").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.key;
+    sortAsc = (sortKey === k) ? !sortAsc : true;
+    sortKey = k;
+    renderTable();
+  });
+});
+
+renderBars();
+renderTable();
+</script>
+</body>
+</html>
